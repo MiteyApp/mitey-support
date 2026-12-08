@@ -121,16 +121,20 @@ ask the agent to run the requests **in order**. Everything you approve shows up 
    - The token is saved only once you approve the request. It appears under **Secrets →
      Waiting for approval** with what it would save. Approve it, and ask the agent to run
      it again.
-2. **Use the token**: Bearer `{{agentToken}}` against `/bearer`. It answers 401 until you
-   approve it (which allows the token to go to `http://localhost:8080`), and 200 after.
+2. **Use the token**: Bearer `{{agentToken}}` against `/bearer`. Mitey asks whether it may
+   send the token, and to where (`http://localhost:8080`). Allow it and it answers 200;
+   deny it (or don't answer) and it goes out without the token and answers 401.
 3. **Echo the token back**: sends it in a header to `/anything`, which reflects every
    header. The agent sees `***` where the token was.
-4. **Token in the query string**: query strings are often echoed or logged, so approving
-   this one needs an extra confirmation.
+4. **Token in the query string**: query strings are often echoed or logged, so allowing
+   this one needs an extra confirmation in the prompt.
 5. **Delete something**: a DELETE, so Mitey asks before it runs (Allow once, for this
    session, always, or deny).
 
 `{{agentToken}}` starts empty: requests 2–4 only carry it once request 1 has captured it.
+To stop answering prompts, set **Local** to **Allow** for secrets under **Agents → Rules**
+(or pick the environment under **Remember "Always" for** in the prompt): the token then
+goes to the hosts it's bound to without asking, and **Deny** there withholds it everywhere.
 Approvals and bindings live in Mitey's app data, not in this workspace, so a fresh clone
 starts with nothing approved.
 
