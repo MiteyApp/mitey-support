@@ -8,5 +8,6 @@ body:
   content: |-
     {
       "hello": "world",
-      "n": 42
+      "n": 42,
+      "sentAt": "{{$isoTimestamp}}"
     }
