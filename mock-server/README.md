@@ -14,6 +14,11 @@ docker compose ps           # all services healthy?
 docker compose down         # stop
 ```
 
+`docker compose` needs Docker's Compose plugin. If you get `unknown command: docker
+compose` (common with Colima or Homebrew installs), use the standalone `docker-compose`
+binary instead: every command here works the same with `docker-compose` in place of
+`docker compose`.
+
 The TLS endpoints use a **committed** throwaway demo CA: the canonical server set
 (`certs/{ca.pem,server.pem,server.key}`) is tracked in git so the mock and the
 [example workspace](../mock-workspace/) always share one stable CA. The
