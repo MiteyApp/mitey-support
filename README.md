@@ -58,7 +58,8 @@ cd mock-server && docker compose up -d   # or: docker-compose up -d
 docker compose ps                        # all services healthy?
 ```
 
-Stop it with `docker compose down` (add `-v` to also drop the cert volume). See
+No Compose plugin (`unknown command: docker compose`)? Use the standalone
+`docker-compose` with the same arguments. Stop it with `docker compose down` (add `-v` to also drop the cert volume). See
 [`mock-server/README.md`](mock-server/README.md) for the full endpoint → feature map.
 
 ### Usage
@@ -203,13 +204,15 @@ mock-workspace/               # feature-tour workspace — open this in the app
 ├── settings.yaml             # workspace-level headers/settings
 ├── .env/Local.env.yaml       # the "Local" environment (baseUrl, etc.)
 ├── .assets/                  # certs + sample upload payload
+├── .flows/                   # workflows, one *.flow.yaml each
 ├── HTTP Basics/              # *.request.yaml files, one per request
 ├── Auth/
 ├── GraphQL/
 ├── Inheritance Demo/
 ├── TLS/
 ├── Realtime/
-└── Scripting/
+├── Scripting/
+└── Workflow Demo/
 large-workspace/              # 1000-request workspace (JSONPlaceholder, no setup)
 ├── mitey.workspace.yaml
 ├── settings.yaml

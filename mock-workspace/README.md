@@ -12,10 +12,10 @@ open it in Mitey (File → Open Workspace…). It contains no machine-specific p
 ## Prerequisites
 
 The requests target the mock backend (`http://localhost:8080`, `https://localhost:8443`,
-etc.). Start it first — see the [`mock/`](../../mock/README.md) stack:
+etc.). Start it first — see the [`mock-server/`](../mock-server/README.md) stack:
 
 ```sh
-cd mock && docker compose up -d
+cd mock-server && docker compose up -d   # or: docker-compose up -d
 ```
 
 Then in Mitey: **Open workspace** → select this `mock-workspace` directory, pick the
@@ -156,13 +156,11 @@ so they resolve correctly wherever the folder is cloned:
 password **`impostor`**). They are demo-only — never reuse them.
 
 These certs must match the CA the mock stack serves. That CA is **committed and
-stable**: the mock's `certinit` reuses the committed `mock/certs/{ca.pem,server.pem,
+stable**: the mock's `certinit` reuses the committed `mock-server/certs/{ca.pem,server.pem,
 server.key}` instead of regenerating, and the `ca.pem`/`client.p12` here are the
 matching client side — so the mTLS example works out of the box, no sync needed.
 
-> **Divergence note (standalone repo):** when this bundle lives in its own public
-> repo, it carries its own copy of `ca.pem`/`client.p12`, decoupled from the mock
-> repo's `mock/certs/`. They stay valid as long as neither side re-rolls the CA. If
-> you ever re-roll (`sh certs/gen-certs.sh --force` in the mock repo), the two repos
-> diverge — copy the new `ca.pem` + `client.p12` into this bundle's `.assets/certs/`
-> and commit. Symptom of a mismatch: the mTLS example fails with a TLS/verify error.
+> **If the CA is re-rolled** (`sh mock-server/certs/gen-certs.sh --force`), the certs
+> here no longer match: copy the new `ca.pem` and `client.p12` from `mock-server/certs/`
+> into `.assets/certs/` and commit. Symptom of a mismatch: the mTLS example fails with a
+> TLS/verify error.
