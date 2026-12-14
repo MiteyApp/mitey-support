@@ -131,6 +131,11 @@ ask the agent to run the requests **in order**. Everything you approve shows up 
 5. **Delete something**: a DELETE, so Mitey asks before it runs (Allow once, for this
    session, always, or deny).
 
+Agents are told to check first: they call `check_access` with the requests they plan to
+run, and with `ask: true` Mitey opens the dialogs for all of them at once. Answer **Allow
+everything to `http://localhost:8080` for this session** on one of them and the others for
+that host are answered too.
+
 `{{agentToken}}` starts empty: requests 2–4 only carry it once request 1 has captured it.
 To stop answering prompts, set **Local** to **Allow** for secrets under **Agents → Rules**
 (or pick the environment under **Remember "Always" for** in the prompt): the token then
