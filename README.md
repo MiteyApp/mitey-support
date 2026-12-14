@@ -106,7 +106,8 @@ and `/mcp` will come up empty everywhere else.
 
 Mitey never gives an agent a secret's value. Requests you approve in Mitey send your secrets on
 its behalf, only to the hosts you allowed. Writes (POST, PUT, DELETE…) can wait for your
-answer, and scripts don't run over MCP. Try it with the **AI Agents** folder. Authoring
+answer, and scripts don't run over MCP. Agents check first (`check_access`) and can ask
+you ahead, and one answer can allow a whole host. Try it with the **AI Agents** folder. Authoring
 is opt-in (`--allow-write`). See the
 [MCP server docs](https://docs.mitey.app/mcp-server).
 
