@@ -56,19 +56,26 @@ them at a real file before sending those two requests.
 ## Expected import results
 
 Importing `mock-api/opencollection.yml` reports **25 requests, 6 folders, 3 variables,
-2 environments** and **5 warnings**:
+2 environments** and **8 warnings**:
 
 1. path parameters substituted into the URL
 2. declarative assertions kept as a comment
 3. scripts imported verbatim (Bruno's `bru`/`req`/`res` API needs porting to `mt.*`)
 4. `oauth1` auth not supported
 5. WebSocket draft messages not imported
+6. `authToken` in the `Local (OpenCollection)` environment holds a literal credential
+7. …as does its `apiKey`
+8. …and its `basicPassword`
+
+Warnings 6–8 are about the fixtures' mock values: a real collection's literal
+credentials are flagged the same way, so you can move them into secret variables.
 
 The two "Duplicate name" requests don't overwrite each other
 (`duplicate-name.request.yaml` and `duplicate-name-2.request.yaml`), and the
 `secret: true` variable lands in the encrypted vault with no value on disk.
 
 `mock-api-bundled.yml` reports **3 requests, 1 folder, 1 variable, 1 environment** and
-the scripts warning. `staging.env.yml` reports **4 variables**.
+**2 warnings** (scripts, and the literal `authToken` in its environment).
+`staging.env.yml` reports **4 variables** and **1 warning** (its literal `authToken`).
 
 See the [Importing docs](https://docs.mitey.app/import) for the full mapping.
